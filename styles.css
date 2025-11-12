@@ -1,0 +1,95 @@
+/* Đảm bảo toàn bộ trang web chiếm hết chiều cao màn hình */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Ngăn cuộn trang do hiệu ứng */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+/* Ảnh nền toàn màn hình */
+#full-background {
+    position: fixed; /* Giữ cố định ảnh nền */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('ảnh sn.jpg'); /* Đổi thành đường dẫn ảnh của bạn */
+    background-size: cover; /* Phủ kín toàn màn hình */
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(0.7) blur(2px); /* Làm tối và mờ ảnh nền một chút */
+    z-index: -1; /* Đặt ảnh nền ở lớp thấp nhất */
+}
+
+#birthday-page {
+    position: relative; /* Quan trọng để overlay bên trong hoạt động */
+    width: 90%; /* Chiếm 90% chiều rộng màn hình */
+    max-width: 800px; /* Giới hạn chiều rộng tối đa */
+    background-color: rgba(0, 0, 0, 0.6); /* Nền tối mờ cho khối chính */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    z-index: 1; /* Đảm bảo khối này hiển thị trên ảnh nền */
+    animation: fadeIn 1.5s ease-out; /* Hiệu ứng mờ dần khi tải trang */
+}
+
+/* Lớp phủ bên trong khối birthday-page để làm nổi bật chữ */
+.content-overlay {
+    background-color: rgba(0, 0, 0, 0.4); /* Lớp phủ đen mờ nhẹ */
+    padding: 30px;
+    border-radius: 15px;
+}
+
+h1 {
+    font-size: 1em; /* Tăng kích thước tiêu đề */
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8); /* Bóng chữ để nổi bật */
+    color:white; /* Màu vàng nổi bật */
+}
+
+p {
+    font-size: 1em; /* Tăng kích thước chữ của lời nhắn */
+    margin-bottom: 30px;
+    line-height: 1.6;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+#startButton {
+    padding: 18px 40px;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 50px;
+    background-image: linear-gradient(45deg, #ff6b6b, #ffa07a); /* Hiệu ứng gradient */
+    color: white;
+    cursor: pointer;
+    transition: all 0.4s ease-in-out;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#startButton:hover {
+    transform: scale(1.08) rotate(2deg); /* Hiệu ứng lớn hơn và xoay nhẹ */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);
+    background-image: linear-gradient(45deg, #ffa07a, #ff6b6b); /* Đổi gradient khi hover */
+}
+
+/* Hiệu ứng Fade In khi tải trang */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* CSS cho lời chúc sau khi bấm nút */
+#birthday-page p#final-message {
+    font-size: 1em; /* Lời chúc cuối cùng lớn hơn một chút */
+    color: white; /* Màu vàng gold cho lời chúc */
+    font-weight: bold;
+}
